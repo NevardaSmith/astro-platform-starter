@@ -1,19 +1,70 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="AI Strat Pack - Transform AI Ambition to Execution">
+    <div class="flex flex-col items-center justify-center min-h-[80vh] text-center">
+        <div class="mb-8">
+            <h1 class="mb-6 bg-gradient-to-r from-[#0A84FF] to-[#5AC8FA] bg-clip-text text-transparent">
+                AI Strat Pack
+            </h1>
+            <p class="text-xl text-[#F2F2F7] max-w-3xl mx-auto mb-8">
+                Transform collaborative input into a fully fleshed-out AI Strategic Plan. 
+                From AI ambition to actionable execution.
+            </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-16">
+            <a href="/workshop/setup" class="btn btn-lg">
+                Start Workshop
+            </a>
+            <a href="/dashboard" class="btn btn-lg bg-[#2C2C2E] hover:bg-[#3A3A3C]">
+                View Dashboard
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl w-full">
+            <div class="p-6 bg-[#2C2C2E] rounded-xl border border-[#3A3A3C] hover:border-[#0A84FF] transition-colors">
+                <div class="text-3xl mb-4">🎯</div>
+                <h3 class="text-lg font-semibold mb-2">Structured Collaboration</h3>
+                <p class="text-[#F2F2F7] text-sm">
+                    Guides teams through all critical strategic pillars, eliminating ambiguity
+                </p>
+            </div>
+
+            <div class="p-6 bg-[#2C2C2E] rounded-xl border border-[#3A3A3C] hover:border-[#0A84FF] transition-colors">
+                <div class="text-3xl mb-4">📊</div>
+                <h3 class="text-lg font-semibold mb-2">Executive-Ready Output</h3>
+                <p class="text-[#F2F2F7] text-sm">
+                    Generates polished reports with insights, maturity assessments, and roadmaps
+                </p>
+            </div>
+
+            <div class="p-6 bg-[#2C2C2E] rounded-xl border border-[#3A3A3C] hover:border-[#0A84FF] transition-colors">
+                <div class="text-3xl mb-4">🔒</div>
+                <h3 class="text-lg font-semibold mb-2">Enterprise Security</h3>
+                <p class="text-[#F2F2F7] text-sm">
+                    Role-based access control and encrypted data handling built-in
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-16 max-w-4xl">
+            <h2 class="text-2xl font-semibold mb-6">12 Strategic Pillars</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Governance & Risk</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Security & Privacy</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Data & Infrastructure</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">AI Maturity</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Change Management</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Talent & Culture</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Technology Stack</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Business Objectives</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Innovation & R&D</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Vendor Strategy</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Measurement & KPIs</div>
+                <div class="p-3 bg-[#2C2C2E] rounded-lg">Strategic Roadmap</div>
+            </div>
+        </div>
+    </div>
 </Layout>

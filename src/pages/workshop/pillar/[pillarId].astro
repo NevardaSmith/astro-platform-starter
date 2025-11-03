@@ -1,0 +1,534 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+
+export const prerender = false;
+
+const { pillarId } = Astro.params;
+
+const pillarData: Record<string, {
+    title: string;
+    description: string;
+    icon: string;
+    questions: Array<{
+        id: string;
+        question: string;
+        type: 'text' | 'textarea' | 'select' | 'radio' | 'checkbox';
+        options?: string[];
+        required: boolean;
+    }>;
+}> = {
+    governance: {
+        title: 'Governance & Risk Management',
+        description: 'Establish policies, compliance frameworks, and ethical guidelines for AI',
+        icon: '⚖️',
+        questions: [
+            {
+                id: 'gov-1',
+                question: 'Does your organization have formal AI governance policies in place?',
+                type: 'radio',
+                options: ['Yes, comprehensive', 'Yes, basic', 'In development', 'No'],
+                required: true
+            },
+            {
+                id: 'gov-2',
+                question: 'What are the key regulatory requirements your AI initiatives must comply with?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'gov-3',
+                question: 'Who owns AI governance in your organization?',
+                type: 'select',
+                options: ['CAIO/AI Lead', 'CTO/CIO', 'Chief Risk Officer', 'Board Committee', 'Not defined'],
+                required: true
+            },
+            {
+                id: 'gov-4',
+                question: 'What ethical principles guide your AI development?',
+                type: 'checkbox',
+                options: ['Fairness', 'Transparency', 'Accountability', 'Privacy', 'Safety', 'Human oversight'],
+                required: true
+            },
+            {
+                id: 'gov-5',
+                question: 'Describe your current risk assessment process for AI projects',
+                type: 'textarea',
+                required: false
+            }
+        ]
+    },
+    security: {
+        title: 'Security & Privacy',
+        description: 'Ensure data protection, model security, and privacy compliance',
+        icon: '🔒',
+        questions: [
+            {
+                id: 'sec-1',
+                question: 'What is your current data classification and protection framework?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'sec-2',
+                question: 'How do you secure AI models from adversarial attacks?',
+                type: 'radio',
+                options: ['Comprehensive measures', 'Basic measures', 'In planning', 'Not addressed'],
+                required: true
+            },
+            {
+                id: 'sec-3',
+                question: 'What privacy regulations must your AI systems comply with?',
+                type: 'checkbox',
+                options: ['GDPR', 'CCPA', 'HIPAA', 'SOC 2', 'ISO 27001', 'Other'],
+                required: true
+            },
+            {
+                id: 'sec-4',
+                question: 'Describe your approach to handling sensitive data in AI training',
+                type: 'textarea',
+                required: true
+            }
+        ]
+    },
+    data: {
+        title: 'Data & Infrastructure',
+        description: 'Assess data quality, architecture, and infrastructure readiness',
+        icon: '🗄️',
+        questions: [
+            {
+                id: 'data-1',
+                question: 'Rate your current data quality and availability',
+                type: 'radio',
+                options: ['Excellent', 'Good', 'Fair', 'Poor'],
+                required: true
+            },
+            {
+                id: 'data-2',
+                question: 'What is your primary cloud infrastructure?',
+                type: 'select',
+                options: ['AWS', 'Azure', 'GCP', 'Multi-cloud', 'On-premise', 'Hybrid'],
+                required: true
+            },
+            {
+                id: 'data-3',
+                question: 'Describe your data pipeline and ETL capabilities',
+                type: 'textarea',
+                required: true
+            }
+        ]
+    },
+    maturity: {
+        title: 'AI Maturity Assessment',
+        description: 'Evaluate current capabilities and identify gaps',
+        icon: '📊',
+        questions: [
+            {
+                id: 'mat-1',
+                question: 'How many AI projects are currently in production?',
+                type: 'radio',
+                options: ['0', '1-3', '4-10', '11-25', '25+'],
+                required: true
+            },
+            {
+                id: 'mat-2',
+                question: 'What is your AI development lifecycle maturity?',
+                type: 'radio',
+                options: ['Ad-hoc', 'Repeatable', 'Defined', 'Managed', 'Optimized'],
+                required: true
+            },
+            {
+                id: 'mat-3',
+                question: 'Describe your biggest capability gaps',
+                type: 'textarea',
+                required: true
+            }
+        ]
+    },
+    change: {
+        title: 'Change Management & Adoption',
+        description: 'Plan adoption strategies and stakeholder engagement',
+        icon: '🔄',
+        questions: [
+            {
+                id: 'chg-1',
+                question: 'What is your current change management approach for AI?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'chg-2',
+                question: 'Rate organizational readiness for AI adoption',
+                type: 'radio',
+                options: ['Very ready', 'Somewhat ready', 'Neutral', 'Resistant', 'Very resistant'],
+                required: true
+            },
+            {
+                id: 'chg-3',
+                question: 'How do you plan to communicate AI changes?',
+                type: 'checkbox',
+                options: ['Town halls', 'Training programs', 'Internal comms', 'Champions network', 'Documentation'],
+                required: true
+            }
+        ]
+    },
+    talent: {
+        title: 'Talent & Culture Development',
+        description: 'Build AI skills and transform organizational culture',
+        icon: '👥',
+        questions: [
+            {
+                id: 'tal-1',
+                question: 'What is your current AI talent gap?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'tal-2',
+                question: 'What is your AI hiring strategy?',
+                type: 'checkbox',
+                options: ['Hire specialists', 'Upskill existing staff', 'Partner with vendors', 'Consultants', 'Offshore'],
+                required: true
+            },
+            {
+                id: 'tal-3',
+                question: 'How do you plan to build an AI-ready culture?',
+                type: 'textarea',
+                required: true
+            }
+        ]
+    },
+    technology: {
+        title: 'Technology Stack & Tools',
+        description: 'Select platforms, tools, and technical architecture',
+        icon: '🛠️',
+        questions: [
+            {
+                id: 'tech-1',
+                question: 'What AI/ML platforms are you currently using?',
+                type: 'checkbox',
+                options: ['TensorFlow', 'PyTorch', 'Azure ML', 'AWS SageMaker', 'Google Vertex AI', 'Other'],
+                required: true
+            },
+            {
+                id: 'tech-2',
+                question: 'Describe your MLOps maturity',
+                type: 'radio',
+                options: ['None', 'Basic', 'Intermediate', 'Advanced'],
+                required: true
+            },
+            {
+                id: 'tech-3',
+                question: 'What are your technology integration challenges?',
+                type: 'textarea',
+                required: true
+            }
+        ]
+    },
+    business: {
+        title: 'Business Objectives Alignment',
+        description: 'Align AI strategy with business goals and ROI targets',
+        icon: '🎯',
+        questions: [
+            {
+                id: 'bus-1',
+                question: 'What are your top 3 business objectives for AI?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'bus-2',
+                question: 'How do you measure AI ROI?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'bus-3',
+                question: 'What is your expected timeline for value realization?',
+                type: 'radio',
+                options: ['3-6 months', '6-12 months', '1-2 years', '2+ years'],
+                required: true
+            }
+        ]
+    },
+    innovation: {
+        title: 'Innovation & R&D',
+        description: 'Foster experimentation and emerging technology adoption',
+        icon: '💡',
+        questions: [
+            {
+                id: 'inn-1',
+                question: 'What is your approach to AI experimentation?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'inn-2',
+                question: 'Which emerging AI technologies are you exploring?',
+                type: 'checkbox',
+                options: ['Generative AI', 'Edge AI', 'Quantum ML', 'Reinforcement Learning', 'Multimodal AI', 'Other'],
+                required: true
+            },
+            {
+                id: 'inn-3',
+                question: 'How much of your AI budget is allocated to R&D?',
+                type: 'radio',
+                options: ['<10%', '10-20%', '20-30%', '>30%'],
+                required: false
+            }
+        ]
+    },
+    vendor: {
+        title: 'Vendor & Ecosystem Strategy',
+        description: 'Develop partnerships and procurement strategies',
+        icon: '🤝',
+        questions: [
+            {
+                id: 'ven-1',
+                question: 'What is your build vs. buy strategy for AI?',
+                type: 'radio',
+                options: ['Primarily build', 'Mix of build and buy', 'Primarily buy', 'Not defined'],
+                required: true
+            },
+            {
+                id: 'ven-2',
+                question: 'Who are your key AI vendor partners?',
+                type: 'textarea',
+                required: false
+            },
+            {
+                id: 'ven-3',
+                question: 'What are your vendor evaluation criteria?',
+                type: 'textarea',
+                required: true
+            }
+        ]
+    },
+    measurement: {
+        title: 'Measurement & KPIs',
+        description: 'Define success metrics and tracking systems',
+        icon: '📈',
+        questions: [
+            {
+                id: 'mea-1',
+                question: 'What KPIs will you use to measure AI success?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'mea-2',
+                question: 'How frequently will you review AI metrics?',
+                type: 'radio',
+                options: ['Weekly', 'Monthly', 'Quarterly', 'Annually'],
+                required: true
+            },
+            {
+                id: 'mea-3',
+                question: 'Who is responsible for AI performance tracking?',
+                type: 'text',
+                required: true
+            }
+        ]
+    },
+    roadmap: {
+        title: 'Strategic Roadmap & Execution',
+        description: 'Create phased implementation plan with priorities',
+        icon: '🗺️',
+        questions: [
+            {
+                id: 'road-1',
+                question: 'What are your immediate priorities (0-6 months)?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'road-2',
+                question: 'What are your medium-term goals (6-18 months)?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'road-3',
+                question: 'What are your long-term objectives (18+ months)?',
+                type: 'textarea',
+                required: true
+            },
+            {
+                id: 'road-4',
+                question: 'How will you prioritize competing initiatives?',
+                type: 'textarea',
+                required: true
+            }
+        ]
+    }
+};
+
+const currentPillar = pillarData[pillarId || ''];
+---
+
+<Layout title={`${currentPillar?.title || 'Pillar'} - AI Strat Pack`}>
+    <div class="max-w-4xl mx-auto py-8">
+        {currentPillar ? (
+            <>
+                <div class="mb-8">
+                    <a href={`/dashboard?workshopId=${Astro.url.searchParams.get('workshopId')}`} class="text-[#0A84FF] hover:text-[#5AC8FA] transition-colors">
+                        ← Back to Dashboard
+                    </a>
+                </div>
+
+                <div class="mb-8">
+                    <div class="text-5xl mb-4">{currentPillar.icon}</div>
+                    <h1 class="mb-4">{currentPillar.title}</h1>
+                    <p class="text-[#F2F2F7] text-lg">{currentPillar.description}</p>
+                </div>
+
+                <form id="pillar-form" class="space-y-8">
+                    {currentPillar.questions.map((q, index) => (
+                        <div class="p-6 bg-[#2C2C2E] rounded-xl border border-[#3A3A3C]">
+                            <label class="block mb-4">
+                                <span class="text-lg font-medium">
+                                    {index + 1}. {q.question}
+                                    {q.required && <span class="text-[#0A84FF]"> *</span>}
+                                </span>
+                            </label>
+
+                            {q.type === 'text' && (
+                                <input
+                                    type="text"
+                                    name={q.id}
+                                    required={q.required}
+                                    class="w-full px-4 py-3 bg-[#1C1C1E] border border-[#3A3A3C] rounded-lg focus:outline-none focus:border-[#0A84FF] transition-colors"
+                                />
+                            )}
+
+                            {q.type === 'textarea' && (
+                                <textarea
+                                    name={q.id}
+                                    required={q.required}
+                                    rows={4}
+                                    class="w-full px-4 py-3 bg-[#1C1C1E] border border-[#3A3A3C] rounded-lg focus:outline-none focus:border-[#0A84FF] transition-colors resize-none"
+                                ></textarea>
+                            )}
+
+                            {q.type === 'select' && q.options && (
+                                <select
+                                    name={q.id}
+                                    required={q.required}
+                                    class="w-full px-4 py-3 bg-[#1C1C1E] border border-[#3A3A3C] rounded-lg focus:outline-none focus:border-[#0A84FF] transition-colors"
+                                >
+                                    <option value="">Select an option</option>
+                                    {q.options.map(opt => (
+                                        <option value={opt}>{opt}</option>
+                                    ))}
+                                </select>
+                            )}
+
+                            {q.type === 'radio' && q.options && (
+                                <div class="space-y-3">
+                                    {q.options.map(opt => (
+                                        <label class="flex items-center p-3 bg-[#1C1C1E] rounded-lg hover:bg-[#3A3A3C] cursor-pointer transition-colors">
+                                            <input
+                                                type="radio"
+                                                name={q.id}
+                                                value={opt}
+                                                required={q.required}
+                                                class="mr-3"
+                                            />
+                                            <span>{opt}</span>
+                                        </label>
+                                    ))}
+                                </div>
+                            )}
+
+                            {q.type === 'checkbox' && q.options && (
+                                <div class="space-y-3">
+                                    {q.options.map(opt => (
+                                        <label class="flex items-center p-3 bg-[#1C1C1E] rounded-lg hover:bg-[#3A3A3C] cursor-pointer transition-colors">
+                                            <input
+                                                type="checkbox"
+                                                name={q.id}
+                                                value={opt}
+                                                class="mr-3"
+                                            />
+                                            <span>{opt}</span>
+                                        </label>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    ))}
+
+                    <div class="flex justify-between items-center pt-8">
+                        <button
+                            type="button"
+                            onclick="history.back()"
+                            class="px-6 py-3 text-[#F2F2F7] hover:text-white transition-colors"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="submit"
+                            class="btn btn-lg"
+                        >
+                            Save & Continue
+                        </button>
+                    </div>
+                </form>
+            </>
+        ) : (
+            <div class="text-center py-16">
+                <h1 class="mb-4">Pillar Not Found</h1>
+                <a href="/dashboard" class="btn">Return to Dashboard</a>
+            </div>
+        )}
+    </div>
+</Layout>
+
+<script>
+    const form = document.getElementById('pillar-form') as HTMLFormElement;
+    const urlParams = new URLSearchParams(window.location.search);
+    const workshopId = urlParams.get('workshopId');
+    const pillarId = window.location.pathname.split('/').pop();
+    
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        const data: Record<string, any> = {};
+        
+        for (const [key, value] of formData.entries()) {
+            if (data[key]) {
+                if (Array.isArray(data[key])) {
+                    data[key].push(value);
+                } else {
+                    data[key] = [data[key], value];
+                }
+            } else {
+                data[key] = value;
+            }
+        }
+        
+        try {
+            const response = await fetch(`/api/pillar/${pillarId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    workshopId,
+                    pillarId,
+                    responses: data,
+                    completedAt: new Date().toISOString()
+                })
+            });
+            
+            if (response.ok) {
+                window.location.href = `/dashboard?workshopId=${workshopId}`;
+            } else {
+                alert('Failed to save responses. Please try again.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        }
+    });
+</script>

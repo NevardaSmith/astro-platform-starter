@@ -1,0 +1,313 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Workshop Setup - AI Strat Pack">
+    <div class="max-w-4xl mx-auto py-12">
+        <div class="mb-8">
+            <a href="/" class="text-[#0A84FF] hover:text-[#5AC8FA] transition-colors">
+                ← Back to Home
+            </a>
+        </div>
+
+        <h1 class="mb-4">Workshop Setup</h1>
+        <p class="text-[#F2F2F7] text-lg mb-12">
+            Let's start by understanding your organization and strategic focus areas.
+        </p>
+
+        <form id="workshop-setup-form" class="space-y-8">
+            <div class="p-8 bg-[#2C2C2E] rounded-xl border border-[#3A3A3C]">
+                <h2 class="text-2xl font-semibold mb-6">Company Profile</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label for="company-name" class="block text-sm font-medium mb-2">
+                            Company Name *
+                        </label>
+                        <input
+                            type="text"
+                            id="company-name"
+                            name="companyName"
+                            required
+                            class="w-full px-4 py-3 bg-[#1C1C1E] border border-[#3A3A3C] rounded-lg focus:outline-none focus:border-[#0A84FF] transition-colors"
+                            placeholder="Acme Corporation"
+                        />
+                    </div>
+
+                    <div>
+                        <label for="industry" class="block text-sm font-medium mb-2">
+                            Industry *
+                        </label>
+                        <select
+                            id="industry"
+                            name="industry"
+                            required
+                            class="w-full px-4 py-3 bg-[#1C1C1E] border border-[#3A3A3C] rounded-lg focus:outline-none focus:border-[#0A84FF] transition-colors"
+                        >
+                            <option value="">Select an industry</option>
+                            <option value="technology">Technology</option>
+                            <option value="finance">Financial Services</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="retail">Retail</option>
+                            <option value="manufacturing">Manufacturing</option>
+                            <option value="energy">Energy</option>
+                            <option value="telecommunications">Telecommunications</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="company-size" class="block text-sm font-medium mb-2">
+                            Company Size *
+                        </label>
+                        <select
+                            id="company-size"
+                            name="companySize"
+                            required
+                            class="w-full px-4 py-3 bg-[#1C1C1E] border border-[#3A3A3C] rounded-lg focus:outline-none focus:border-[#0A84FF] transition-colors"
+                        >
+                            <option value="">Select company size</option>
+                            <option value="1-50">1-50 employees</option>
+                            <option value="51-200">51-200 employees</option>
+                            <option value="201-1000">201-1,000 employees</option>
+                            <option value="1001-5000">1,001-5,000 employees</option>
+                            <option value="5001+">5,001+ employees</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="current-ai-maturity" class="block text-sm font-medium mb-2">
+                            Current AI Maturity Level *
+                        </label>
+                        <select
+                            id="current-ai-maturity"
+                            name="currentAiMaturity"
+                            required
+                            class="w-full px-4 py-3 bg-[#1C1C1E] border border-[#3A3A3C] rounded-lg focus:outline-none focus:border-[#0A84FF] transition-colors"
+                        >
+                            <option value="">Select maturity level</option>
+                            <option value="exploring">Exploring (No AI initiatives)</option>
+                            <option value="experimenting">Experimenting (Pilot projects)</option>
+                            <option value="implementing">Implementing (Active projects)</option>
+                            <option value="scaling">Scaling (Multiple deployments)</option>
+                            <option value="optimizing">Optimizing (AI-driven organization)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 bg-[#2C2C2E] rounded-xl border border-[#3A3A3C]">
+                <h2 class="text-2xl font-semibold mb-6">Strategic Focus Areas</h2>
+                <p class="text-[#F2F2F7] text-sm mb-6">
+                    Select the areas most critical to your AI strategy (select at least 3)
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="governance" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Governance & Risk Management</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Policies, compliance, ethical AI</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="security" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Security & Privacy</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Data protection, model security</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="data" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Data & Infrastructure</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Data quality, cloud architecture</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="maturity" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">AI Maturity Assessment</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Capability assessment, gap analysis</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="change" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Change Management</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Adoption strategies, communication</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="talent" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Talent & Culture</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Skills development, hiring</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="technology" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Technology Stack & Tools</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Platform selection, integration</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="business" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Business Objectives</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">ROI, value realization</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="innovation" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Innovation & R&D</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Experimentation, emerging tech</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="vendor" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Vendor & Ecosystem</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Partnership strategy, procurement</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="measurement" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Measurement & KPIs</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Success metrics, tracking</div>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start p-4 bg-[#1C1C1E] rounded-lg border border-[#3A3A3C] hover:border-[#0A84FF] cursor-pointer transition-colors">
+                        <input type="checkbox" name="focusAreas" value="roadmap" class="mt-1 mr-3" />
+                        <div>
+                            <div class="font-medium">Strategic Roadmap</div>
+                            <div class="text-xs text-[#F2F2F7] mt-1">Phasing, prioritization</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="p-8 bg-[#2C2C2E] rounded-xl border border-[#3A3A3C]">
+                <h2 class="text-2xl font-semibold mb-6">Workshop Details</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label for="facilitator-name" class="block text-sm font-medium mb-2">
+                            Facilitator Name *
+                        </label>
+                        <input
+                            type="text"
+                            id="facilitator-name"
+                            name="facilitatorName"
+                            required
+                            class="w-full px-4 py-3 bg-[#1C1C1E] border border-[#3A3A3C] rounded-lg focus:outline-none focus:border-[#0A84FF] transition-colors"
+                        />
+                    </div>
+
+                    <div>
+                        <label for="workshop-date" class="block text-sm font-medium mb-2">
+                            Workshop Date
+                        </label>
+                        <input
+                            type="date"
+                            id="workshop-date"
+                            name="workshopDate"
+                            class="w-full px-4 py-3 bg-[#1C1C1E] border border-[#3A3A3C] rounded-lg focus:outline-none focus:border-[#0A84FF] transition-colors"
+                        />
+                    </div>
+
+                    <div>
+                        <label for="participants" class="block text-sm font-medium mb-2">
+                            Expected Number of Participants
+                        </label>
+                        <input
+                            type="number"
+                            id="participants"
+                            name="participants"
+                            min="1"
+                            class="w-full px-4 py-3 bg-[#1C1C1E] border border-[#3A3A3C] rounded-lg focus:outline-none focus:border-[#0A84FF] transition-colors"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-8">
+                <button
+                    type="button"
+                    onclick="history.back()"
+                    class="px-6 py-3 text-[#F2F2F7] hover:text-white transition-colors"
+                >
+                    Cancel
+                </button>
+                <button
+                    type="submit"
+                    class="btn btn-lg"
+                >
+                    Continue to Workshop →
+                </button>
+            </div>
+        </form>
+    </div>
+</Layout>
+
+<script>
+    const form = document.getElementById('workshop-setup-form') as HTMLFormElement;
+    
+    form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        const focusAreas = formData.getAll('focusAreas');
+        
+        if (focusAreas.length < 3) {
+            alert('Please select at least 3 strategic focus areas');
+            return;
+        }
+        
+        const data = {
+            companyName: formData.get('companyName'),
+            industry: formData.get('industry'),
+            companySize: formData.get('companySize'),
+            currentAiMaturity: formData.get('currentAiMaturity'),
+            focusAreas: focusAreas,
+            facilitatorName: formData.get('facilitatorName'),
+            workshopDate: formData.get('workshopDate'),
+            participants: formData.get('participants'),
+            createdAt: new Date().toISOString()
+        };
+        
+        try {
+            const response = await fetch('/api/workshop/setup', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            });
+            
+            if (response.ok) {
+                const result = await response.json();
+                window.location.href = `/dashboard?workshopId=${result.workshopId}`;
+            } else {
+                alert('Failed to create workshop. Please try again.');
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        }
+    });
+</script>

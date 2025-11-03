@@ -1,0 +1,216 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PillarCard from '../components/PillarCard';
+
+const pillars = [
+    {
+        id: 'governance',
+        title: 'Governance & Risk Management',
+        description: 'AI policies, compliance frameworks, and ethical guidelines',
+        icon: '⚖️',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'security',
+        title: 'Security & Privacy',
+        description: 'Data protection, model security, and privacy compliance',
+        icon: '🔒',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'data',
+        title: 'Data & Infrastructure',
+        description: 'Data quality, architecture, and cloud infrastructure readiness',
+        icon: '🗄️',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'maturity',
+        title: 'AI Maturity Assessment',
+        description: 'Current capabilities, gap analysis, and maturity benchmarking',
+        icon: '📊',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'change',
+        title: 'Change Management & Adoption',
+        description: 'Adoption strategies, communication plans, and stakeholder engagement',
+        icon: '🔄',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'talent',
+        title: 'Talent & Culture Development',
+        description: 'Skills development, hiring strategies, and cultural transformation',
+        icon: '👥',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'technology',
+        title: 'Technology Stack & Tools',
+        description: 'Platform selection, tool integration, and technical architecture',
+        icon: '🛠️',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'business',
+        title: 'Business Objectives Alignment',
+        description: 'Strategic alignment, ROI targets, and value realization',
+        icon: '🎯',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'innovation',
+        title: 'Innovation & R&D',
+        description: 'Experimentation frameworks, emerging technologies, and research priorities',
+        icon: '💡',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'vendor',
+        title: 'Vendor & Ecosystem Strategy',
+        description: 'Partnership strategy, procurement, and ecosystem development',
+        icon: '🤝',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'measurement',
+        title: 'Measurement & KPIs',
+        description: 'Success metrics, tracking systems, and performance dashboards',
+        icon: '📈',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    },
+    {
+        id: 'roadmap',
+        title: 'Strategic Roadmap & Execution',
+        description: 'Phasing strategy, prioritization, and execution planning',
+        icon: '🗺️',
+        status: 'not-started' as const,
+        completionPercentage: 0
+    }
+];
+---
+
+<Layout title="Workshop Dashboard - AI Strat Pack">
+    <div class="py-8">
+        <div class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <h1 class="mb-2">Workshop Dashboard</h1>
+                <p class="text-[#F2F2F7]" id="company-name">Loading workshop...</p>
+            </div>
+            <div class="flex gap-3">
+                <button 
+                    id="export-btn"
+                    class="btn bg-[#2C2C2E] hover:bg-[#3A3A3C]"
+                >
+                    Export Report
+                </button>
+                <a href="/" class="btn">
+                    New Workshop
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+            <div class="p-6 bg-[#2C2C2E] rounded-xl border border-[#3A3A3C]">
+                <div class="text-sm text-[#F2F2F7] mb-1">Overall Progress</div>
+                <div class="text-3xl font-bold text-[#0A84FF]" id="overall-progress">0%</div>
+            </div>
+            <div class="p-6 bg-[#2C2C2E] rounded-xl border border-[#3A3A3C]">
+                <div class="text-sm text-[#F2F2F7] mb-1">Completed Pillars</div>
+                <div class="text-3xl font-bold text-green-500" id="completed-count">0 / 12</div>
+            </div>
+            <div class="p-6 bg-[#2C2C2E] rounded-xl border border-[#3A3A3C]">
+                <div class="text-sm text-[#F2F2F7] mb-1">Last Updated</div>
+                <div class="text-lg font-semibold" id="last-updated">-</div>
+            </div>
+        </div>
+
+        <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-2xl font-semibold">Strategic Pillars</h2>
+            <div class="flex gap-2 text-sm">
+                <button class="px-3 py-1 rounded-lg bg-[#0A84FF] text-white">All</button>
+                <button class="px-3 py-1 rounded-lg bg-[#2C2C2E] text-[#F2F2F7] hover:bg-[#3A3A3C]">In Progress</button>
+                <button class="px-3 py-1 rounded-lg bg-[#2C2C2E] text-[#F2F2F7] hover:bg-[#3A3A3C]">Not Started</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {pillars.map((pillar) => (
+                <PillarCard
+                    key={pillar.id}
+                    title={pillar.title}
+                    description={pillar.description}
+                    icon={pillar.icon}
+                    pillarId={pillar.id}
+                    status={pillar.status}
+                    completionPercentage={pillar.completionPercentage}
+                    onClick={() => {}}
+                    client:load
+                />
+            ))}
+        </div>
+    </div>
+</Layout>
+
+<script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const workshopId = urlParams.get('workshopId');
+
+    if (workshopId) {
+        fetch(`/api/workshop/${workshopId}`)
+            .then(res => res.json())
+            .then(data => {
+                const companyNameEl = document.getElementById('company-name');
+                if (companyNameEl) {
+                    companyNameEl.textContent = `${data.companyName} - ${data.industry}`;
+                }
+            })
+            .catch(error => {
+                console.error('Error loading workshop:', error);
+            });
+    }
+
+    document.getElementById('export-btn')?.addEventListener('click', async () => {
+        if (!workshopId) {
+            alert('No workshop selected');
+            return;
+        }
+
+        try {
+            const response = await fetch(`/api/report/generate?workshopId=${workshopId}`);
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `ai-strategy-${workshopId}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+            }
+        } catch (error) {
+            console.error('Error generating report:', error);
+            alert('Failed to generate report');
+        }
+    });
+
+    const pillarCards = document.querySelectorAll('[data-pillar-id]');
+    pillarCards.forEach(card => {
+        card.addEventListener('click', () => {
+            const pillarId = card.getAttribute('data-pillar-id');
+            window.location.href = `/workshop/pillar/${pillarId}?workshopId=${workshopId}`;
+        });
+    });
+</script>

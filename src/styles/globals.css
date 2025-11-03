@@ -2,13 +2,17 @@
 
 @theme {
     --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
+    --color-primary: #0A84FF;
+    --color-primary-content: #FFFFFF;
+    --color-complementary: #2C2C2E;
+    --color-charcoal: #1C1C1E;
+    --color-gray-panel: #2C2C2E;
+    --color-gray-card: #3A3A3C;
+    --color-light-gray: #F2F2F7;
     --background-image-noise: linear-gradient(
             to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
+            color-mix(in oklab, var(--color-charcoal) 0%, transparent),
+            color-mix(in oklab, var(--color-charcoal) 100%, transparent)
         ),
         url('/images/noise.png');
 }
